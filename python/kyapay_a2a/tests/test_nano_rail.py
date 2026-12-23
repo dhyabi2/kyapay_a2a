@@ -422,6 +422,16 @@ def test_settle_confirms_its_own_requirement():
     assert result.settled and result.amount_raw == req["amount_raw"]
 
 
+def test_bare_requirement_is_not_settleable():
+    """A dict from a bare create_nano_payment_requirement call reserved nothing,
+    so settle refuses it even for a matching confirmed block."""
+    rail = NanoRail()
+    req = create_nano_payment_requirement("1.00", "/r", DEST, expires_in_seconds=60)
+    rail._rpc = ledger((H1, req["amount_raw"]))
+    with pytest.raises(PaymentNotConfirmed):
+        rail.settle(req, H1)
+
+
 def test_block_for_one_requirement_does_not_settle_another():
     """A payment observed on the public ledger cannot be claimed for another
     requirement at the same price."""

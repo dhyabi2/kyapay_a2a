@@ -513,8 +513,9 @@ class NanoRail:
         """Settle ``requirement`` with the buyer's block ``block_hash``.
 
         Args:
-            requirement: a dict from ``requirement`` /
-                ``create_nano_payment_requirement``.
+            requirement: a dict from this rail's ``requirement`` (a dict
+                from a bare ``create_nano_payment_requirement`` call was never
+                reserved and is refused).
             block_hash: the hash of the buyer's send block.
 
         Expiry is checked against the rail's ``clock``; a caller cannot pass
@@ -628,7 +629,14 @@ def create_nano_payment_requirement(
     ``seller_service_id`` and a token type, which a Nano payment has no use
     for, so the existing token flow cannot consume it and this rail does not
     pretend otherwise. It returns a plain dict that a merchant offers next to
-    its ``KyaPayRequirements`` and later passes to ``NanoRail.settle``.
+    its ``KyaPayRequirements``.
+
+    This function only builds the dict: it records nothing. ``NanoRail.settle``
+    accepts only a requirement whose amount was reserved in the rail's
+    ``outstanding`` store, so a requirement returned by a bare call can never
+    settle. To accept a payment, build the requirement with
+    ``NanoRail.requirement(...)``, which calls this function and reserves the
+    amount, and pass that dict to ``NanoRail.settle``.
 
     Args:
         price_usd: US-dollar price as a decimal string (e.g. ``"0.01"``)
