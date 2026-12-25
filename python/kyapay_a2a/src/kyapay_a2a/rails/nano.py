@@ -269,8 +269,9 @@ class NanoRail:
     is the lower-level check against a bare destination and amount.
 
     ``rpc`` is any callable that accepts an RPC request dict and returns the
-    JSON-RPC response dict. A real integration passes rpc.nano.to (or wraps an
-    existing Nano x402 client such as ``x402nano-exact`` / ``feeless402``).
+    JSON-RPC response dict. A real integration reads a public Nano node such as
+    rainstorm.city/api (or wraps an existing Nano x402 client such as
+    ``x402nano-exact``).
 
     A Nano block is immutable, so one block hash could otherwise authorize
     repeated deliveries. ``verify`` therefore *consumes* the hash: ``claim`` is

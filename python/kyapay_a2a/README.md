@@ -408,8 +408,8 @@ rail or an unmatched block is never reported as paid. Quote (`fee_usd=0`,
 `finality_s=0.3`) and the confirmation read go through a pluggable `rpc` seam,
 so the example and tests run with **no wallet and no keys** — the shipped stub
 confirms nothing, and the example supplies a stub that confirms only the exact
-amount. To go live, point `rpc` at a real Nano RPC (e.g. `rpc.nano.to`) or wrap
-an existing Nano x402 client (e.g. `x402nano-exact` / `feeless402`), which this
+amount. To go live, point `rpc` at a real Nano RPC (e.g. `rainstorm.city/api`) or wrap
+an existing Nano x402 client (e.g. `x402nano-exact`), which this
 rail reuses rather than rebuilding.
 
 Run the two-rail comparison:

@@ -47,7 +47,7 @@ PAID = {"amount_raw": ""}
 def _confirming_rpc(request):
     """Local confirmation stub - returns a matching block so the example settles.
 
-    In production, point the rail at a real Nano RPC (e.g. rpc.nano.to) and the
+    In production, point the rail at a real Nano RPC (e.g. rainstorm.city/api) and the
     same ``block_info`` read confirms the buyer's actual block from the ledger.
     """
     if request.get("action") == "block_info":
